@@ -252,9 +252,98 @@ table{border-collapse:collapse;width:100%} th,td{border:1px solid #333;padding:1
 .teach2 p,.teach2 li{font-size:10pt;line-height:1.45}
 .teach2 th,.teach2 td{font-size:9.6pt;padding:1.3mm 1.8mm;line-height:1.38}
 .teach2 h2{margin:4mm 0 1.8mm}
+
+/* 수업 기획안 */
+.plan{font-size:10pt}
+.plan .pk{font-size:9.5pt;color:#6b4a9e;font-weight:800;letter-spacing:.04em;margin-top:2mm}
+.plan h1{font-size:22pt;margin:1mm 0 3mm;line-height:1.2}.plan h1 small{display:block;font-size:11.5pt;color:#555;font-weight:600;margin-top:1mm}
+.plan h2{font-size:12.5pt;margin:3.4mm 0 1.6mm;padding-left:3mm;border-left:4px solid #e63946;line-height:1.3}.plan h2 span{font-size:9pt;color:#888;font-weight:600;margin-left:2mm}
+.plan table{width:100%;border-collapse:collapse;font-size:9.4pt;line-height:1.45}.plan th,.plan td{border:1px solid #cfcfcf;padding:1.4mm 1.8mm;vertical-align:top;text-align:left}.plan th{background:#f3eefc;color:#3b2470;font-weight:800}
+.plan .pinfo th{width:20mm;white-space:nowrap}
+.plan ul.std,.plan ol.goal{margin:0;padding-left:5mm;font-size:9.8pt;line-height:1.5}.plan ul.std li{margin-bottom:.8mm}.plan ul.std li.sub{color:#555;font-size:9.3pt}.plan ol.goal li{margin-bottom:.6mm}
+.plan .intent,.plan .story{background:#fafafa;border:1px solid #e5e5e5;border-radius:2mm;padding:2mm 3mm}.plan .intent p,.plan .story p{margin:0 0 1.2mm;font-size:9.8pt;line-height:1.55}.plan .intent p:last-child,.plan .story p:last-child{margin:0}
+.plan .comp th{width:38mm}
+.plan em{font-style:normal;font-size:8.3pt;color:#b3202a;font-weight:800;white-space:nowrap}
+.plan .qmap td,.plan .rub td{font-size:9pt}.plan .qmap td:first-child{font-weight:800;font-family:"IBM Plex Mono",monospace;text-align:center}
+.plan .rub th:not(:first-child){text-align:center;width:42mm}
+.plan p.how{font-size:9.3pt;line-height:1.5;background:#fff8d6;border-radius:2mm;padding:2mm 3mm;margin:2mm 0 0}
+.plan .flow th{width:17mm;text-align:center;white-space:nowrap}
 </style>
 </head>
 <body>
+
+
+<!-- 0. 수업 기획안 -->
+<div class="page plan">
+  <div class="tag">수업 기획안 1/2</div>
+  <div class="pk">규칙 괴담형 방탈출 웹앱 · 중학교 2학년 기술·가정</div>
+  <h1>「야간 근무 수칙」<small>심야 편의점에서 가짜 수칙을 가려내라</small></h1>
+  <table class="pinfo">
+    <tr><th>단원</th><td>생활환경과 지속가능한 선택 › <b>합리적인 소비생활 · 책임 있는 소비생활</b> (소비 단원 총정리)</td><th>대상·차시</th><td>중학교 2학년 · 1차시(45분)</td></tr>
+    <tr><th>수업 형태</th><td>웹앱 방탈출 + 교실 벽 인쇄 단서 12쪽 (개인 또는 모둠, 기기 1대)</td><th>운영 도구</th><td>태블릿·노트북, 교사용 실시간 콘솔</td></tr>
+  </table>
+  <h2>성취기준 <span>2022 개정 교육과정</span></h2>
+  <ul class="std">
+    <li><b>[9기가02-11]</b> 급변하는 소비환경의 변화를 이해하고, 다양한 소비자 정보를 비판적으로 분석하여 자신의 소비생활에 활용한다.</li>
+    <li><b>[9기가02-12]</b> 청소년 소비자의 특성을 이해하고 소비자 의사 결정 과정을 통한 합리적인 소비생활을 실천한다.</li>
+    <li><b>[9기가02-13]</b> 책임 있는 소비자로서 소비자의 권리와 역할을 인식하고, 소비생활에서 발생하는 소비자 문제와 해결 방안을 탐색하여 소비생활에 적용한다.</li>
+    <li class="sub"><b>연계 [9기가02-10]</b> 의식주 생활자원의 생산과 폐기 과정을 탐색하고, 선택 과정과 결과를 성찰한다. (04:00 폐기 분류)</li>
+  </ul>
+  <h2>학습 목표</h2>
+  <ol class="goal">
+    <li>광고와 중립적인 소비자 정보를 구별하고, 단위 가격·유통기한 같은 정보를 근거로 합리적으로 선택할 수 있다.</li>
+    <li>청소년의 충동·모방·과시 소비를 구별하고, 구매 의사 결정 5단계에 따라 소비 과정을 설명할 수 있다.</li>
+    <li>소비자의 권리와 책임을 알고, 소비자 문제가 생겼을 때 알맞은 해결 방법(상담·피해 구제)을 선택할 수 있다.</li>
+  </ol>
+  <h2>기획 의도</h2>
+  <div class="intent">
+    <p><b>"수칙은 정말 소비자 편일까?"</b> 학생들은 1+1, 점장 추천, 인플루언서 추천 같은 '소비의 규칙'을 의심 없이 따릅니다. 학생들이 좋아하는 <b>규칙 괴담</b> 형식으로, 수칙 12개 중 <b>가게와 광고에만 이로운 가짜 수칙</b>을 가려내게 합니다.</p>
+    <p>판단 기준은 하나, <b>"이 수칙을 따르면 소비자에게 이로운가?"</b> 소비자 정보·청소년 소비·의사 결정·권리와 책임·지속가능한 소비를 이 질문으로 엮은 1차시 총정리입니다.</p>
+  </div>
+  <h2>핵심역량</h2>
+  <table class="comp">
+    <tr><th>실천적 문제해결 능력</th><td>수칙마다 "누구에게 이로운가"를 근거로 판단하고 12번 수칙을 스스로 만든다.</td></tr>
+    <tr><th>생활 자립 능력</th><td>단위 가격 계산, 유통기한 확인, 1372 상담 등 실제 소비 기능을 익힌다.</td></tr>
+    <tr><th>지식정보처리 · 비판적 사고</th><td>벽의 광고·비교표·영상 홍보물에서 정보의 출처와 의도를 따진다.</td></tr>
+    <tr><th>공동체 · 협력적 소통</th><td>단서를 함께 찾고, 항의 손님과 대화하며 소비자 시민의 역할을 경험한다.</td></tr>
+  </table>
+  <h2>전체 스토리</h2>
+  <div class="story">
+    <p>밤 11시, 골목 끝 편의점 <b>'달빛상회 24'</b>. 첫 출근한 나에게는 <b>전임자의 수칙 12개</b>와 "몇 개는 가짜"라는 메모뿐. 잘못 따르면 <b>시계가 30분 되감긴다</b>.</p>
+    <p>23:30 혼자 켜진 계산대, 00:00 말없는 세 손님, 02:00 사라진 가격표, 03:00 이어폰을 든 후드 손님…. <b>사원증 조각</b>을 모으면 그 얼굴이 후드 손님, 곧 <b>퇴근하지 못한 전임자 13번</b>이었음이 드러난다.</p>
+    <p>05:00 가짜 수칙 넷을 지우고 셔터를 올리면 아침. 13번의 퇴근 기록에 <b>"06:00 ✓"</b>가 찍히고, 나는 12번 수칙과 근무 일지를 남겨 <b>인사 발령 통지서</b>를 받는다.</p>
+  </div>
+</div>
+
+<div class="page plan">
+  <div class="tag">수업 기획안 2/2</div>
+  <h2 style="margin-top:2mm">시간대별 문제 구성과 출제 의도</h2>
+  <table class="qmap">
+    <tr><th style="width:15mm">시간</th><th style="width:40mm">문제 (조작 방식)</th><th style="width:30mm">학습 요소</th><th>출제 의도</th></tr>
+    <tr><td>23:30</td><td>계산대가 권하는 음료 → 홍보물 ㉮ 작은 글씨 써넣기 → 광고 아닌 포스터 건네기</td><td>광고 vs 중립적 소비자 정보 <em>02-11</em></td><td>1+1 광고 맨 아래 <b>"제조사 지원 진열"</b>을 직접 찾아, 추천 뒤의 이해관계를 발견하게 한다.</td></tr>
+    <tr><td>00:00</td><td>세 손님 카드를 눌러 질문 고르기 → 대답과 소비 유형 선 잇기</td><td>청소년 소비 특성 <em>02-12</em></td><td>정의를 외우는 대신 <b>행동 → 질문 → 대답</b>을 거쳐 이름을 붙여 개념을 상황과 잇는다.</td></tr>
+    <tr><td>01:00</td><td>영수증 프린터로 다섯 질문 순서대로 찍기 → 단계 이름표 잇기</td><td>구매 의사 결정 5단계 <em>02-12</em></td><td><b>내 머릿속 질문</b>으로 단계를 먼저 경험한 뒤 용어(문제 인식~구매 후 평가)와 연결한다.</td></tr>
+    <tr><td>02:00</td><td>100g당 가격 계산해 떠다니는 가격표 잡기 → 컨베이어에서 날짜 지난 김밥 잡기</td><td>단위 가격, 유통기한, 안전할 권리 <em>02-11·13</em></td><td>'싸 보이는 것'과 '실제로 싼 것'을 계산으로 가리고, 날짜를 가리는 수칙이 <b>안전할 권리</b>를 해침을 판단한다.</td></tr>
+    <tr><td>03:00</td><td>노크 → 권리 낱말 조각 맞추기 → 항의 손님 대화 → 전화번호부에서 1372 찾아 걸기 → 사원증 번호</td><td>소비자 권리, 피해 구제 <em>02-13</em></td><td>고장 난 이어폰 손님 편에서 <b>피해를 보상받을 권리</b>를 복원하고 1372를 직접 찾게 한다.</td></tr>
+    <tr><td>04:00</td><td>올라오는 물건을 할인·나눔·분리배출 통에 밀어 넣기</td><td>책임 있는 소비, 자원 순환 <em>02-10·13</em></td><td>'팔 수 없으면 버린다'를 지우고 <b>할인·나눔·분리배출</b>로 자원을 순환시키는 책임을 체험한다.</td></tr>
+    <tr><td>05:00</td><td>수칙서에서 가짜 수칙 긋기 → 네온 간판 암호(LIE) → 나만의 12번 수칙·근무 일지</td><td>종합 판단, 성찰</td><td>밤새 모은 근거로 <b>가짜 수칙 4개</b>를 고르고, 스스로 소비 수칙을 만들어 실천으로 잇는다.</td></tr>
+  </table>
+  <h2>평가 계획 · 루브릭 <span>과정중심평가</span></h2>
+  <table class="rub">
+    <tr><th style="width:30mm">평가 요소</th><th>상</th><th>중</th><th>하</th></tr>
+    <tr><td><b>소비자 정보 분석</b><br><em>02-11</em></td><td>광고와 중립적 정보를 근거를 들어 구별하고, 단위 가격·날짜를 바르게 판단한다.</td><td>대체로 구별하나 계산·근거에 한두 번 시행착오가 있다.</td><td>힌트나 도움을 받아 광고와 정보를 구별하고 단위 가격을 계산한다.</td></tr>
+    <tr><td><b>합리적 소비 의사 결정</b><br><em>02-12</em></td><td>충동·모방·과시 소비를 구별하고, 의사 결정 5단계를 순서와 이름 모두 바르게 연결한다.</td><td>소비 유형이나 5단계 일부를 다시 시도해 연결한다.</td><td>도움을 받아 소비 유형과 5단계의 순서를 연결한다.</td></tr>
+    <tr><td><b>소비자 권리와 책임</b><br><em>02-13 · 02-10</em></td><td>소비자 문제에 알맞은 권리와 해결 기관을 찾고, 자원 순환 방법을 근거와 함께 고른다.</td><td>일부를 다시 시도해 권리와 해결 방법을 찾는다.</td><td>힌트·도움을 받아 권리와 해결 방법을 찾는다.</td></tr>
+    <tr><td><b>성찰과 실천</b><br><em>12번 수칙·근무 일지</em></td><td>배운 개념을 자신의 소비와 구체적으로 연결해 실천 가능한 수칙을 쓴다.</td><td>다짐을 쓰나 생활과의 연결이 일반적이다.</td><td>소감 위주로 짧게 쓴다.</td></tr>
+  </table>
+  <p class="how"><b>평가 방법</b> · 웹앱이 장면별 <b>되감기·힌트 횟수</b>로 영역별 수준을 제안 → 교사가 <b>교사용 콘솔</b>에서 관찰을 더해 확정·피드백 → 12번 수칙·근무 일지로 성찰 평가 → CSV로 <b>과세특 초안</b> 활용. 점수·순위는 동기 유발용으로 평가에 반영하지 않음.</p>
+  <h2>45분 수업 흐름</h2>
+  <table class="flow">
+    <tr><th style="width:17mm">도입 5분</th><td>오프닝 영상(CCTV) → 출근 카드에 반·번호·이름 → 전임자 메모와 수칙서 12개 읽기. "이 중 몇 개는 가짜다."</td></tr>
+    <tr><th>전개 33분</th><td>23:30~05:00 일곱 장면 해결, 벽 단서를 찾아 판단 · 교사는 콘솔로 막힘·도움 요청을 보고 개별 지원.</td></tr>
+    <tr><th>정리 7분</th><td>셔터 올리기 → 아침 엔딩 → 12번 수칙·근무 일지 → 인사 발령 통지서·반 순위 → "소비자에게 이로운가" 함께 정리.</td></tr>
+  </table>
+</div>
 
 <!-- 1. 교사용 안내 -->
 <div class="page teach">
