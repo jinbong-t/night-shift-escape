@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>야간 근무 수칙 — 인쇄 자료</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#888;font-family:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1b1b1b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.serif{font-family:"Noto Serif KR","Noto Serif CJK KR","Batang",serif}
+.mono{font-family:"Courier New",monospace}
+.page{width:210mm;height:297mm;padding:14mm 15mm;background:#fff;margin:6mm auto;position:relative;overflow:hidden;page-break-after:always}
+@media print{html,body{background:#fff}.page{margin:0}}
+.tag{position:absolute;right:10mm;top:7mm;font-size:8.5pt;color:#777}
+h1{font-size:20pt;margin:0 0 3mm} h2{font-size:13pt;margin:6mm 0 2mm;border-left:5px solid #222;padding-left:3mm}
+p,li{font-size:10.5pt;line-height:1.6} ul,ol{margin:1mm 0;padding-left:6mm}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid #333;padding:1.6mm 2mm;font-size:9.8pt;line-height:1.45;vertical-align:top;text-align:left} th{background:#eee}
+.note{font-size:9pt;color:#555}
+
+/* 수칙서 */
+.rules{background:#fbf6e6}
+.rules{padding-top:10mm}.rules h1{font-size:23pt;letter-spacing:.12em;text-align:center;margin-bottom:1mm}
+.rules .sub{text-align:center;font-size:10.5pt;color:#5b4d2e;margin-bottom:2mm}
+.rules .who{display:flex;gap:6mm;font-size:10pt;margin:2mm 0 3mm} .rules .who span{flex:1;border-bottom:1px solid #333;padding-bottom:1mm}
+.rules table td{border:0;border-bottom:1px dashed #9a8a5c;padding:1.9mm 1.5mm;font-size:10.4pt}
+.rules td.n{width:9mm;font-size:17pt;font-weight:900;color:#8a2a1c;text-align:center;vertical-align:middle}
+.rules td.c{width:25mm;font-size:9pt;white-space:nowrap;vertical-align:middle}
+.rules .why{display:block;margin-top:1.2mm;font-size:8.6pt;color:#5b4d2e;border-bottom:1px solid #b9ab80;height:5.2mm}
+.smudge{display:inline-block;width:5mm;height:3.4mm;border-radius:50%;background:radial-gradient(#3a3020 20%,rgba(58,48,32,.25) 70%,transparent);vertical-align:middle;filter:blur(.4px)}
+.fold{position:absolute;left:0;right:0;bottom:6mm;height:20mm}
+.fold .guide{position:absolute;top:0;font-size:8pt;color:#8a2a1c;transform:translateX(-50%);text-align:center;line-height:1.1}
+.fold .vline{position:absolute;top:6mm;bottom:0;border-left:1px dashed #8a2a1c}
+.fold .txt{position:absolute;top:10mm;font-size:10.5pt;white-space:nowrap;letter-spacing:.02em}
+.fold .how{position:absolute;left:15mm;top:-6mm;font-size:8pt;color:#5b4d2e}
+
+/* 포스터 */
+.poster{padding:0;display:flex;flex-direction:column}
+.letter{position:absolute;left:8mm;top:8mm;width:16mm;height:16mm;border-radius:50%;background:#111;color:#fff;font-size:22pt;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+.pA{background:repeating-conic-gradient(from 0deg at 50% 44%,#ffe14d 0 9deg,#ffb300 9deg 18deg)}
+.pA .inner{margin:auto;text-align:center;padding:10mm}
+.pA .star{display:inline-block;background:#d60f0f;color:#fff;font-weight:900;font-size:30pt;padding:4mm 12mm;border-radius:4mm;transform:rotate(-4deg);box-shadow:3mm 3mm 0 #111}
+.pA .big{font-size:60pt;font-weight:900;line-height:1.1;margin:10mm 0 4mm;color:#111;text-shadow:2mm 2mm 0 #fff}
+.pA .one{font-size:92pt;font-weight:900;color:#d60f0f;-webkit-text-stroke:2px #111;line-height:1}
+.pA .now{font-size:20pt;font-weight:800;margin-top:6mm;background:#111;color:#ffe14d;display:inline-block;padding:2mm 8mm}
+.fine{position:absolute;left:0;right:0;bottom:9mm;text-align:center;font-size:6.5pt;color:#333;letter-spacing:.02em}
+.pB{padding:22mm 18mm}
+.pB .org{font-size:11pt;color:#1d4e89;font-weight:700;border-bottom:3px solid #1d4e89;padding-bottom:2mm}
+.pB h1{font-size:26pt;margin:8mm 0 2mm;color:#12305a}
+.pB td,.pB th{font-size:14pt;padding:4mm 3mm;border-color:#1d4e89}
+.pB th{background:#e4eefb}
+.pC{background:linear-gradient(160deg,#2a0845,#6441a5 60%,#ff5fa2);color:#fff;justify-content:center;align-items:center;text-align:center}
+.pC .cap{font-size:18pt;letter-spacing:.3em;opacity:.9}
+.pC .big{font-size:50pt;font-weight:900;line-height:1.25;margin:8mm 0;text-shadow:0 0 8mm rgba(255,255,255,.5)}
+.pC .circle{width:70mm;height:70mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd3e8 40%,#ff5fa2);margin:6mm auto;display:flex;align-items:center;justify-content:center;color:#2a0845;font-weight:900;font-size:22pt;line-height:1.2}
+.pC .fine{color:#f4d9ff}
+
+/* 광고물 */
+.ad{padding:0;display:block}
+.sband{height:22mm;background:#fff;border-bottom:3mm solid #12b5a6;box-shadow:0 2mm 0 #6b4bd6;display:flex;align-items:center;gap:3mm;padding:0 12mm 0 30mm;position:relative;z-index:1}
+.sband .moon{width:10mm;height:10mm;border-radius:50%;background:#ffd84d;box-shadow:inset -3mm 1mm 0 #fff}
+.sband b{font-size:20pt;font-weight:900;color:#3b2aa0}.sband b i{font-style:normal;color:#12b5a6}
+.sband em{margin-left:auto;font-style:normal;font-weight:800;font-size:12pt;color:#fff;background:#e63946;padding:1.5mm 4mm;border-radius:2mm}
+.adA{background:radial-gradient(circle at 50% 45%,#fff36b 0,#ffc400 55%,#ff8a00 100%)}
+.adA::before{content:"";position:absolute;inset:25mm 0 0 0;background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(255,255,255,.28) 0 7deg,transparent 7deg 14deg)}
+.adA .burst{position:absolute;right:12mm;top:34mm;width:44mm;height:44mm;background:#e63946;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19pt;line-height:1.15;clip-path:polygon(50% 0,61% 13%,78% 7%,80% 24%,96% 28%,88% 43%,100% 55%,86% 63%,90% 80%,73% 80%,65% 96%,50% 86%,35% 96%,27% 80%,10% 80%,14% 63%,0 55%,12% 43%,4% 28%,20% 24%,22% 7%,39% 13%);transform:rotate(10deg)}
+.adA .hero{position:relative;display:flex;align-items:center;gap:6mm;padding:14mm 14mm 0}
+.adA .cans{display:flex}.adA .cans svg:last-child{margin-left:-12mm;transform:rotate(8deg) translateY(4mm)}
+.adA .kick{font-size:15pt;font-weight:800;background:#111;color:#ffe14d;display:inline-block;padding:1.5mm 4mm}
+.adA .name{font-size:43pt;font-weight:900;line-height:1.08;margin:4mm 0;color:#111;text-shadow:1.2mm 1.2mm 0 #fff}
+.adA .price s{font-size:15pt;color:#333}.adA .price b{display:block;font-size:54pt;font-weight:900;color:#e63946;line-height:1;-webkit-text-stroke:1.5px #fff}.adA .price small{font-size:22pt}
+.adA .opo{position:relative;text-align:center;font-size:150pt;font-weight:900;line-height:.95;color:#e63946;-webkit-text-stroke:3px #111;text-shadow:3mm 3mm 0 #fff;margin-top:2mm}.adA .opo i{font-style:normal;color:#111;-webkit-text-stroke:0}
+.adA .strip{position:relative;background:#111;color:#ffe14d;font-size:19pt;font-weight:900;text-align:center;padding:4mm 0;margin-top:4mm;letter-spacing:.03em}
+.adA .foot{position:absolute;left:12mm;right:12mm;bottom:7mm;display:flex;align-items:flex-end;gap:5mm}
+.fine2{font-size:5.6pt;line-height:1.35;color:#3a2a00;flex:1}
+.adB{background:#f6f9fd;padding:0 0 10mm}
+.adB .gov{background:#12305a;color:#fff;padding:8mm 14mm 8mm 30mm;display:flex;align-items:center;gap:5mm}
+.adB .emb{width:15mm;height:15mm;border-radius:50%;border:1.2mm solid #fff;display:flex;align-items:center;justify-content:center;font-size:20pt;font-weight:900}
+.adB .gov b{display:block;font-size:17pt}.adB .gov small{font-size:10pt;opacity:.8}
+.adB .seal{margin-left:auto;border:1mm solid #7ad3a1;color:#7ad3a1;border-radius:50%;width:26mm;height:26mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:10.5pt;line-height:1.2;transform:rotate(-12deg)}
+.adB h1{font-size:30pt;line-height:1.25;color:#12305a;margin:10mm 14mm 2mm}
+.adB .lead{margin:0 14mm 6mm;font-size:15pt;font-weight:700;color:#1d4e89}
+.adB table{width:182mm;margin:0 14mm}.adB td,.adB th{font-size:13.5pt;padding:4mm 3mm;border-color:#1d4e89;vertical-align:middle}.adB th{background:#dbe8f8}
+.adB .bar{display:inline-block;height:6mm;background:#1d4e89;vertical-align:middle;margin-right:3mm;border-radius:0 2mm 2mm 0}
+.adB .tip{margin:8mm 14mm 0;background:#fff;border-left:2mm solid #12b5a6;padding:4mm 5mm;font-size:12.5pt;line-height:1.6}
+.adB .src{position:absolute;left:14mm;right:14mm;bottom:10mm;font-size:10pt;line-height:1.6;color:#445}
+.adC{background:linear-gradient(165deg,#1a0633,#5b2aa8 55%,#ff3f8e);color:#fff;text-align:center}
+.adC .tv{display:flex;align-items:center;gap:4mm;padding:12mm 14mm 0 30mm;font-size:15pt}.adC .tv b{font-size:20pt}.adC .tv em{font-style:normal;background:rgba(255,255,255,.18);padding:1mm 4mm;border-radius:10mm;font-size:12pt}
+.adC .play{width:13mm;height:13mm;border-radius:3mm;background:#ff0033;display:flex;align-items:center;justify-content:center;font-size:14pt}
+.adC .live{margin-left:auto;background:#ff0033;padding:1mm 4mm;border-radius:2mm;font-weight:900;font-size:12pt}
+.adC .thumb{position:relative;height:108mm;margin-top:6mm}
+.adC .face{width:96mm;position:absolute;left:50%;top:4mm;margin-left:-58mm;filter:drop-shadow(0 4mm 6mm rgba(0,0,0,.4))}
+.adC .say{position:absolute;right:13mm;top:2mm;background:#fff;color:#2a0845;font-weight:900;font-size:17pt;line-height:1.25;padding:5mm 6mm;border-radius:8mm 8mm 8mm 0;transform:rotate(4deg)}
+.adC .canC{position:absolute;right:26mm;bottom:-2mm;transform:rotate(10deg)}
+.adC .head{font-size:26pt;line-height:1.25;margin-top:4mm}.adC .head b{font-size:42pt;font-weight:900;text-shadow:0 0 6mm rgba(255,255,255,.55)}
+.adC .stats{display:flex;justify-content:center;gap:8mm;font-size:15pt;margin-top:5mm;font-weight:700}
+.adC .hash{font-size:14pt;color:#ffd6ec;margin-top:3mm}
+.adC .hot{display:inline-block;margin-top:6mm;background:#ffe14d;color:#2a0845;font-weight:900;font-size:19pt;padding:3mm 9mm;border-radius:20mm;transform:rotate(-2deg)}
+.fine3{position:absolute;left:0;right:0;bottom:8mm;font-size:6pt;color:#f1d3ff;letter-spacing:.02em}
+/* 과자 카드 */
+.snacks{display:grid;grid-template-rows:auto 1fr 1fr 1fr auto;gap:6mm}
+.snack{border:3px solid #111;border-radius:5mm;display:flex;align-items:center;gap:10mm;padding:0 12mm}
+.snack .sym{font-size:54pt;font-weight:900;width:28mm;text-align:center}
+.snack .nm{font-size:26pt;font-weight:900}
+.snack .info{font-size:22pt;margin-top:3mm}
+.snack .tagmiss{margin-left:auto;border:2px dashed #c21f1f;color:#c21f1f;padding:4mm 6mm;font-size:13pt;border-radius:3mm;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* 환불 대장 */
+.ledger{background:#f3ead0}
+.ledger h1{font-size:28pt;text-align:center;letter-spacing:.2em;margin-top:6mm}
+.ledger .sub{text-align:center;font-size:13pt;margin:3mm 0 10mm;color:#5b4d2e}
+.ledger ol{list-style:none;padding:0;margin:0 8mm;counter-reset:k}
+.ledger li{counter-increment:k;font-size:21pt;padding:5.5mm 2mm 5.5mm 20mm;border-bottom:1px solid #9a8a5c;position:relative;line-height:1.3}
+.ledger li::before{content:counter(k);position:absolute;left:3mm;top:3.5mm;font-size:26pt;font-weight:900;color:#8a2a1c}
+.ledger li.gone span{display:inline-block;width:118mm;height:11mm;background:#17130a;border-radius:6mm 2mm 7mm 3mm;transform:rotate(-1deg);vertical-align:middle;box-shadow:6mm 1mm 0 -2mm #17130a,-3mm -1mm 0 -1mm #17130a}
+.ledger .foot{position:absolute;left:0;right:0;bottom:16mm;text-align:center;font-size:12pt;color:#5b4d2e}
+
+/* 전화번호 */
+.phones{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7mm;padding:20mm 16mm}
+.ph{border:3px solid #111;border-radius:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(var(--r,0deg))}
+.ph .l{font-size:15pt;font-weight:700} .ph .n{font-size:40pt;font-weight:900;letter-spacing:.06em}
+.ph.y{background:#ffe680}.ph.g{background:#d6f5d6}.ph.b{background:#d9e8ff}.ph.p{background:#ffd9e6}.ph.w{background:#f1f1f1}
+
+/* 폐기 */
+.waste td,.waste th{font-size:14pt;padding:3.4mm 3mm}
+.guidebox{border:3px solid #111;border-radius:4mm;padding:5mm 7mm;margin-top:8mm}
+.guidebox li{font-size:14pt;line-height:1.7}
+
+/* 전화기 포스터 */
+.night{background:#0d1230;color:#fff;padding:18mm 12mm;text-align:center}
+.night .want{display:inline-block;border:1mm solid #ffd21f;color:#ffd21f;font-weight:900;font-size:16pt;letter-spacing:.3em;padding:2mm 8mm;margin-bottom:6mm;transform:rotate(-2deg)}
+.night .small{font-size:13pt;letter-spacing:.3em;color:#9fb0e8}
+.night .row{display:flex;justify-content:center;gap:5mm;margin:14mm 0 8mm}
+.night .syl{display:flex;gap:2mm;padding:0 3mm}
+.night .j{width:26mm}
+.night .j b{display:block;font-size:74pt;line-height:1.05;font-weight:900}
+.night .j svg{width:15mm;height:15mm;margin-top:3mm}
+.night .j i{display:block;font-style:normal;font-size:8pt;color:#9fb0e8;margin-top:1mm}
+.night .word{font-size:34pt;font-weight:900;letter-spacing:.2em;margin-top:6mm}
+.night .info{margin:12mm auto 0;width:150mm;border:2px solid #9fb0e8;border-radius:4mm;padding:6mm;font-size:14pt;line-height:1.9;text-align:left}
+/* 영수증 */
+.rcpts{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:0;padding:10mm}
+.rc{border:1px dashed #777;padding:6mm 4mm;font-family:"Courier New","Noto Sans CJK KR",monospace;font-size:9.5pt;line-height:1.55;text-align:center}
+.rc b{font-size:13pt} .rc hr{border:0;border-top:1px dashed #333;margin:2.5mm 0} .rc .no{font-size:18pt;font-weight:900;letter-spacing:.2em}
+.rc .l{display:flex;justify-content:space-between}
+
+/* 세로 가운데 배치 */
+.adA,.adB,.adC,.ledger,.waste,.night{display:flex;flex-direction:column}
+.adA{padding-bottom:30mm}.adA .hero{margin-top:auto;padding-top:0}.adA .strip{margin-bottom:auto}
+.adA .opo{font-size:165pt;margin-top:8mm}.adA .strip{margin-top:10mm;font-size:21pt;padding:5mm 0}
+.adB{padding-bottom:34mm}.adB h1{margin-top:auto}.adB .tip{margin-bottom:auto}
+.adB td,.adB th{padding:5.5mm 3mm}
+.adC{padding-bottom:22mm}.adC .thumb{margin-top:auto;flex:none}.adC .hot{margin-bottom:auto;align-self:center}
+.ledger{justify-content:center;padding-bottom:34mm}.ledger h1{margin-top:0}
+.waste{justify-content:center}.waste h1{margin-top:0}
+.night{justify-content:center}.night .want{align-self:center}
+.rules table td{padding:2.15mm 1.5mm;font-size:10.5pt}.rules .why{height:5.6mm}
+
+/* 쪽을 고르게 채우도록 크기 조절 */
+.adA .hero{padding:0 12mm;gap:8mm}
+.adA .cans svg{width:60mm!important}.adA .cans svg:last-child{margin-left:-16mm}
+.adA .kick{font-size:18pt}.adA .name{font-size:52pt;margin:5mm 0}.adA .price s{font-size:18pt}.adA .price b{font-size:66pt}
+.adA .opo{font-size:190pt;margin-top:10mm}.adA .strip{font-size:23pt;padding:6mm 0;margin-top:12mm}
+.adA .burst{width:50mm;height:50mm;font-size:22pt;top:36mm}
+.adB .gov{padding-top:11mm;padding-bottom:11mm}.adB .gov b{font-size:20pt}.adB .gov small{font-size:12pt}
+.adB h1{font-size:36pt;margin-bottom:4mm}.adB .lead{font-size:18pt;margin-bottom:9mm}
+.adB td,.adB th{font-size:16pt;padding:7.5mm 3mm}.adB .bar{height:8mm}
+.adB .tip{font-size:14.5pt;padding:6mm 6mm;margin-top:11mm}.adB .src{font-size:11pt}
+.adC .tv{font-size:17pt;padding-top:14mm}.adC .tv b{font-size:24pt}
+.adC .thumb{height:132mm;margin-bottom:4mm}.adC .face{width:120mm;margin-left:-72mm}
+.adC .say{font-size:20pt;right:10mm}.adC .canC svg{width:46mm!important}.adC .canC{right:20mm}
+.adC .head{font-size:30pt}.adC .head b{font-size:50pt}.adC .stats{font-size:18pt;margin-top:8mm}.adC .hash{font-size:16pt;margin-top:5mm}.adC .hot{font-size:23pt;padding:4.5mm 11mm;margin-top:10mm}
+.ledger{padding-bottom:30mm}.ledger h1{font-size:36pt}.ledger .sub{font-size:15pt;margin-bottom:12mm}
+.ledger ol{margin:0 4mm}.ledger li{font-size:25pt;padding:8.4mm 2mm 8.4mm 22mm}.ledger li::before{font-size:30pt;top:6mm}
+.ledger li.gone span{width:140mm;height:13mm}.ledger .foot{font-size:13pt;bottom:14mm}
+.waste h1{font-size:30pt}.waste>p{font-size:15pt!important}
+.waste td,.waste th{font-size:17pt;padding:6mm 4mm}
+.guidebox{padding:8mm 9mm;margin-top:12mm}.guidebox b{font-size:17pt}.guidebox li{font-size:16.5pt;line-height:1.85}
+.night .want{font-size:22pt;padding:3mm 11mm;margin-bottom:10mm}.night .small{font-size:16pt}
+.night .row{margin:22mm 0 14mm;gap:3mm}.night .j{width:29mm}.night .j b{font-size:92pt}
+.night .word{font-size:42pt;margin-top:8mm}.night .info{width:172mm;font-size:17pt;line-height:2.1;padding:9mm;margin-top:20mm}
+.snack .sym{font-size:66pt;width:34mm}.snack .nm{font-size:34pt}.snack .info{font-size:27pt}.snack .tagmiss{font-size:16pt;padding:6mm 8mm}
+.snacks h1{font-size:28pt}.snacks p{font-size:15pt!important}
+.ph .l{font-size:19pt}.ph .n{font-size:58pt}.phones{padding:14mm 12mm;gap:8mm}
+.rc{font-size:11.5pt;padding:8mm 4mm;display:flex;flex-direction:column;justify-content:center}.rc b{font-size:16pt}.rc .no{font-size:24pt}.rc hr{margin:4mm 0}
+.teach p,.teach li{font-size:12pt;line-height:1.75}.teach th,.teach td{font-size:11.2pt;padding:2.6mm 2.4mm}.teach h1{font-size:23pt}.teach h2{font-size:14.5pt;margin:8mm 0 3mm}.teach .note{font-size:10.5pt}
+.teach2 p,.teach2 li{font-size:10.8pt}.teach2 th,.teach2 td{font-size:10.2pt;padding:2mm 2mm}
+
+/* 넘침 보정 */
+.adA .cans svg{width:52mm!important}.adA .cans svg:last-child{margin-left:-14mm}
+.adA .kick{font-size:14.5pt;white-space:nowrap}.adA .name{font-size:42pt;white-space:nowrap}.adA .price b{font-size:60pt}
+.adA .burst{width:42mm;height:42mm;font-size:18pt;top:30mm;right:8mm}.adA .hero{padding-top:22mm;gap:5mm}
+.adB td,.adB th{padding:6mm 3mm;font-size:15.5pt}.adB .tip{margin-top:8mm;font-size:13.5pt;padding:5mm 6mm}.adB{padding-bottom:40mm}
+.ledger li{padding:7mm 2mm 7mm 22mm;font-size:24pt}.ledger li::before{top:4.6mm}.ledger{padding-bottom:36mm}
+.waste h1{font-size:27pt}.waste td,.waste th{font-size:15.5pt;padding:4.6mm 3.5mm}
+.guidebox{padding:6mm 8mm;margin-top:9mm}.guidebox li{font-size:15pt;line-height:1.75}.guidebox b{font-size:16pt}
+.snack{gap:7mm;padding:0 9mm}.snack .sym{font-size:58pt;width:28mm}.snack .nm{font-size:32pt}.snack .info{font-size:22pt;white-space:nowrap}.snack .tagmiss{font-size:14pt;padding:5mm 6mm}
+.teach p,.teach li{font-size:11.2pt;line-height:1.65}.teach th,.teach td{font-size:10.6pt;padding:2.2mm 2.2mm}.teach h2{margin:6.5mm 0 2.5mm}
+.teach p,.teach li{font-size:10.7pt;line-height:1.6}.teach th,.teach td{font-size:10.2pt;padding:2mm 2.2mm}.teach h2{margin:5.5mm 0 2mm}
+
+/* 번쩍맨TV v2 */
+.adC2{background:linear-gradient(170deg,#14052b 0,#4a1f96 48%,#ff3f8e 100%);color:#fff;padding:12mm 12mm 14mm;display:flex;flex-direction:column}
+.c2top{display:flex;align-items:center;gap:4mm;padding-left:18mm;font-size:13pt}
+.c2top .yt{font-weight:900;font-size:21pt;display:flex;align-items:center;gap:2.5mm}.c2top .yt i{font-style:normal;background:#ff0033;width:11mm;height:8mm;border-radius:2.5mm;display:flex;align-items:center;justify-content:center;font-size:11pt}
+.c2top .sub{opacity:.8}.c2top .live{margin-left:auto;background:#ff0033;padding:1mm 3.5mm;border-radius:2mm;font-weight:900;font-size:11pt}
+.c2head{text-align:center;font-size:24pt;line-height:1.2;margin:7mm 0 5mm}.c2head b{font-size:44pt;font-weight:900;text-shadow:0 0 6mm rgba(255,255,255,.5)}
+.player{background:#000;border-radius:4mm;overflow:hidden;box-shadow:0 4mm 10mm rgba(0,0,0,.45)}
+.pv{position:relative;height:98mm;background:radial-gradient(circle at 30% 40%,#ffef9a,#ffb703 60%,#fb8500)}
+.pv .cface{position:absolute;left:10mm;bottom:0;width:92mm;height:92mm}
+.pv .say{position:absolute;left:96mm;top:9mm;background:#fff;color:#2a0845;font-weight:900;font-size:19pt;line-height:1.25;padding:4mm 6mm;border-radius:7mm 7mm 7mm 0;transform:rotate(3deg)}
+.pv .cancol{position:absolute;right:8mm;bottom:4mm;display:flex}.pv .cancol svg:last-child{margin-left:-8mm;transform:rotate(10deg) translateY(3mm)}
+.pv .badge{position:absolute;left:100mm;bottom:10mm;background:#111;color:#ffe14d;font-weight:900;font-size:16pt;padding:2mm 5mm;transform:rotate(-3deg)}
+.pbar{height:2mm;background:#444}.pbar i{display:block;width:69%;height:100%;background:#ff0033}
+.pctl{display:flex;justify-content:space-between;gap:4mm;padding:2.5mm 4mm;font-size:10.5pt;color:#ddd}
+.c2stats{display:flex;justify-content:center;gap:7mm;font-size:15pt;font-weight:700;margin:6mm 0 4mm}
+.c2cmts{background:rgba(0,0,0,.28);border-radius:3mm;padding:3mm 5mm;font-size:12.5pt;line-height:1.75}.c2cmts b{color:#ffd6ec;margin-right:2mm}
+.c2hash{text-align:center;font-size:14pt;color:#ffd6ec;margin:4mm 0}
+.c2cta{align-self:center;background:#ffe14d;color:#2a0845;font-weight:900;font-size:21pt;padding:3.5mm 10mm;border-radius:20mm;transform:rotate(-1.5deg)}
+.adC2 .fine3{bottom:6mm}
+/* 매장 전화번호부 */
+.dir{background:#fbf8ef;padding:0 0 0 0}
+.dhead{height:24mm;background:#fff;border-bottom:3mm solid #12b5a6;box-shadow:0 2mm 0 #6b4bd6;display:flex;align-items:center;gap:4mm;padding:0 14mm}
+.dhead .moon{width:12mm;height:12mm;border-radius:50%;background:#ffd84d;box-shadow:inset -3.5mm 1mm 0 #fff}
+.dhead b{display:block;font-size:20pt;color:#3b2aa0}.dhead small{font-size:11pt;color:#556}.dhead em{margin-left:auto;font-style:normal;font-size:11pt;color:#667}
+.dtitle{font-size:34pt;font-weight:900;margin:10mm 30mm 2mm 14mm;border-bottom:1.2mm solid #222;padding-bottom:2mm;display:flex;align-items:baseline;justify-content:space-between}.dtitle span{font-size:12pt;font-weight:500;color:#556}
+.dbody{margin:2mm 30mm 0 14mm}
+.dsec{display:flex;gap:5mm;border-bottom:1px solid #d6cfbb;padding:3.2mm 0}
+.dch{width:13mm;height:13mm;flex:none;border-radius:2mm;background:#222;color:#fff;font-size:18pt;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1mm}
+.dlist{flex:1}
+.dent{display:flex;align-items:baseline;gap:2.5mm;padding:2mm 0}
+.dn{font-size:16pt;font-weight:700;white-space:nowrap}
+.dt{font-size:9pt;font-weight:800;padding:.6mm 2mm;border-radius:1mm;white-space:nowrap}
+.t긴급{background:#ffdcdc;color:#b3202a}.t상담{background:#dcf3e6;color:#1f6b3a}.t설비{background:#e3ebfa;color:#2a4a8a}.t거래처{background:#f1e6d4;color:#7a5a2a}.t본사{background:#e6e6e6;color:#555}.t매장{background:#fff0b3;color:#7a5a00}
+.dl{flex:1;border-bottom:2px dotted #9a927d;transform:translateY(-1.2mm)}
+.dnum{font-family:"Courier New",monospace;font-size:22pt;font-weight:900;letter-spacing:.06em}
+.dtabs{position:absolute;right:0;top:44mm;bottom:22mm;width:16mm;display:flex;flex-direction:column}
+.dtabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13pt;font-weight:900;color:#aaa;background:#ece6d6;border-bottom:1px solid #fbf8ef;border-radius:3mm 0 0 3mm}
+.dtabs span.on{background:#12b5a6;color:#fff}
+.dnote{position:absolute;left:96mm;bottom:22mm;width:78mm;background:#fff27a;padding:5mm 6mm;font-size:13pt;line-height:1.55;transform:rotate(-2.5deg);box-shadow:0 2mm 4mm rgba(0,0,0,.18);font-family:"Nanum Pen Script","Noto Sans CJK KR",cursive}
+.dfoot{position:absolute;left:14mm;right:30mm;bottom:9mm;font-size:10pt;color:#667;border-top:1px solid #d6cfbb;padding-top:2mm}
+.pv .badge{left:6mm;top:6mm;bottom:auto}
+.dir .tag{top:28mm;color:#999}
+.dent{padding:3mm 0}.dn{font-size:17pt}.dnum{font-size:24pt}.dsec{padding:3.6mm 0}
+.adC2 .fine3{left:12mm;right:12mm;text-align:center}
+.dnote{left:auto;right:30mm;bottom:auto;top:30mm;width:74mm;transform:rotate(3deg);font-size:12.5pt;padding:4mm 5mm}
+.dnote::before{content:"";position:absolute;left:50%;top:-3mm;width:22mm;height:6mm;margin-left:-11mm;background:rgba(255,255,255,.6);transform:rotate(-4deg)}
+.dtitle{margin-top:14mm}
+</style>
+</head>
+<body>
+
+<!-- 1. 교사용 안내 -->
+<div class="page teach">
+  <div class="tag">교사용 1/2</div>
+  <h1>「야간 근무 수칙」 진행 안내</h1>
+  <p class="note">소비 단원 총정리 · 1차시 45분 · 4인 1조 · 조당 기기 1대. 이 두 장은 교사용이며 학생에게 보여 주지 않습니다.</p>
+  <h2>수업 전 준비</h2>
+  <ul>
+    <li>수칙서(3쪽): 학생 수만큼 인쇄. 빨간 펜을 한 자루씩 준비.</li>
+    <li>벽 자료(4~11쪽): 각 2부씩 인쇄해 교실 벽 네 면에 나눠 붙임. 같은 자료 두 장은 서로 멀리 떨어뜨림.</li>
+    <li>매장 전화번호부(9쪽)는 교실 문 옆에 붙임. 웹앱이 "문 옆 전화번호부"라고 안내함.</li>
+    <li>영수증 카드(12쪽): 잘라서 조당 1장. 새벽 3시 장면이 시작될 때 나눠 줌.</li>
+    <li>웹앱 주소를 조별 기기에 띄워 두고 소리를 켬. 교실 불을 조금 낮추면 분위기가 삼.</li>
+  </ul>
+  <h2>진행표</h2>
+  <table>
+    <tr><th style="width:15mm">수업</th><th style="width:15mm">가게</th><th>학생 활동</th><th style="width:62mm">교사가 할 일</th></tr>
+    <tr><td>4분</td><td>23:00</td><td>조 이름 입력, 전임자 메모 읽기, 수칙서에서 수상한 수칙에 연필 표시</td><td>규칙 안내: 근거는 벽에 있다. 틀리면 시계가 되감긴다.</td></tr>
+    <tr><td>5분</td><td>23:30</td><td>화면 속 계산대 누르기, 홍보물 ㉮의 작은 글씨 써넣기, 포스터 건네기 (수칙 1·2)</td><td>㉮의 작은 글씨를 못 찾는 조에 "끝까지 읽어 보라"</td></tr>
+    <tr><td>5분</td><td>00:00</td><td>화면 속 세 손님에게 질문 던지기 → 대답과 소비 유형 잇기 (수칙 3)</td><td>충동·모방·과시 용어 확인</td></tr>
+    <tr><td>5분</td><td>01:00</td><td>영수증 프린터로 의사 결정 다섯 단계 찍어 내기 (수칙 4)</td><td>시간이 밀리면 반 전체가 함께 풀기</td></tr>
+    <tr><td>6분</td><td>02:00</td><td>단위가격을 계산해 떠다니는 가격표 잡기, 컨베이어에서 날짜 지난 삼각김밥 잡기 (수칙 5·6)</td><td>계산식 힌트: 판매가 ÷ 용량 × 100</td></tr>
+    <tr><td>8분</td><td>03:00</td><td>노크 대기, 낱말 조각으로 권리 복원, 손님과 대화, 전화 걸기, 승인번호 바퀴 (수칙 7·8·10·9)</td><td>노크 소리는 웹앱이 냄. 선생님이 교실 문을 실제로 두드리면 효과가 커짐. 영수증 카드 배부</td></tr>
+    <tr><td>5분</td><td>04:00</td><td>하나씩 올라오는 여섯 품목을 통에 넣기 (수칙 11)</td><td>처리 안내의 기준 세 가지 짚어 주기</td></tr>
+    <tr><td>5분</td><td>05:00</td><td>수칙서에서 가짜 4개 긋기, 네온 간판 암호 풀기, 12번 쓰기, 근무 일지(활동 소감) 쓰기</td><td>12번은 종이에 먼저 쓰게 하기</td></tr>
+    <tr><td>2분</td><td>아침</td><td>엔딩, 되감기 횟수 확인</td><td>수칙서 걷기</td></tr>
+  </table>
+  <h2>웹앱 조작</h2>
+  <ul>
+    <li><b>수칙 판정 방법</b>: 지킬 수칙은 '도장 찍기' 버튼, 지울 수칙은 수칙 종이 위를 왼쪽에서 오른쪽으로 길게 긋기.</li>
+    <li><b>점수·채용</b>: 1000점에서 되감기 −40, 힌트 −25, 빠른 퇴근 최대 +150, 연속 정답 최대 +100. 점수에 따라 수습 연장 → 알바 채용 → 정식 채용 → 야간 매니저 → 점장 승진(시급·예상 월급 표시). 근무조 이름에 '3반'처럼 반을 넣으면 반별 순위가 나옴. 점장 메뉴 '순위표 보기' 또는 주소 끝에 ?rank 를 붙이면 전체 순위표.</li>
+    <li><b>힌트 쪽지</b>: 한 문제를 3번 연달아 틀리면 '점장의 쪽지' 힌트가 자동으로 뜸. 5번째부터는 결정적 힌트. 사용 횟수는 결과 카드에 표시.</li>
+    <li><b>점장 호출</b>: 화면의 시계를 빠르게 5번 누르고 번호 <b>1120</b> 입력. '정답표 보기'와 '이 장면 넘기기'가 나옴.</li>
+    <li><b>사원증 조각</b>: 23:30~02:00 장면을 끝낼 때마다 한 조각씩 모임. 네 조각의 숫자 0·3·0·0이 03:00의 승인번호.</li>
+    <li>새로고침해도 '이어서 근무하기'로 진행 중이던 장면부터 다시 시작됨.</li>
+    <li>엔딩의 '이전 근무조가 남긴 12번'은 index.html 맨 위 CONFIG의 PREV_MEMO 문장. 반이 바뀔 때 앞 반의 문장으로 고쳐 넣으면 릴레이가 됨.</li>
+  </ul>
+</div>
+
+<div class="page teach2">
+  <div class="tag">교사용 2/2</div>
+  <h1>정답과 평가</h1>
+  <h2>수칙 판정</h2>
+  <table>
+    <tr><th style="width:10mm">번호</th><th style="width:16mm">판정</th><th>단원 내용</th><th style="width:10mm">번호</th><th style="width:16mm">판정</th><th>단원 내용</th></tr>
+    <tr><td>1</td><td>진짜</td><td>소비환경의 변화</td><td>7</td><td><b>가짜</b></td><td>소비자의 권리 (피해 보상)</td></tr>
+    <tr><td>2</td><td><b>가짜</b></td><td>소비자 정보의 비판적 분석</td><td>8</td><td>진짜</td><td>소비자의 8대 권리</td></tr>
+    <tr><td>3</td><td>진짜</td><td>청소년 소비자의 특성</td><td>9</td><td>진짜</td><td>소비자의 책임과 역할</td></tr>
+    <tr><td>4</td><td>진짜</td><td>구매 의사 결정 과정</td><td>10</td><td>진짜</td><td>소비자 문제와 해결</td></tr>
+    <tr><td>5</td><td>진짜</td><td>합리적 소비 (단위가격)</td><td>11</td><td><b>가짜</b></td><td>책임 있는(지속가능한) 소비</td></tr>
+    <tr><td>6</td><td><b>가짜</b></td><td>표시 정보, 알 권리</td><td>12</td><td>빈칸</td><td>학생이 직접 작성</td></tr>
+  </table>
+  <p class="note">가짜 수칙의 공통점: 가게에는 이롭고 손님이나 환경에는 손해다. 마지막 암호는 LIE.</p>
+  <h2>장면별 정답</h2>
+  <table>
+    <tr><th style="width:15mm">가게</th><th>정답</th></tr>
+    <tr><td>23:30</td><td>1번 도장 → 화면 속 계산대 누르기 → "제조사 지원 진열" 입력 → '가게와 제조사' → 2번 빨간 펜 → 포스터 ㉯ 건네기</td></tr>
+    <tr><td>00:00</td><td>3번 도장 → ① 지금 꼭 필요합니까(충동) ② 누가 먼저 샀습니까(모방) ③ 누구에게 보여 줄 겁니까(과시) → 대답을 소비 유형과 잇기</td></tr>
+    <tr><td>01:00</td><td>4번 도장 → 왜 필요하지 → 어디서 알아보지 → 어느 것이 더 나은가 → 이걸로 한다 → 써 보니 어땠나</td></tr>
+    <tr><td>02:00</td><td>5번 도장 → 떠다니는 가격표 잡기 ㉠ 2,500원 ㉡ 2,000원 ㉢ 2,200원 → 컨베이어의 삼각김밥 '11.14 23:00' → 6번 빨간 펜 → 폐기 바구니</td></tr>
+    <tr><td>03:00</td><td>자동문 3번 누르기 → 7번 빨간 펜 → 피해를 + 보상받을 + 권리 → 무엇이 문제 → 언제 → 어떻게 → 전화 1372 → 9번 도장 → 사원증 확인 → 바퀴 0300 (사원증 조각의 숫자)</td></tr>
+    <tr><td>04:00</td><td>11번 빨간 펜 → 샌드위치·바나나우유 마감 할인 / 컵라면·참치 통조림 나눔 상자 / 삼각김밥·빈 페트병 분리배출</td></tr>
+    <tr><td>05:00</td><td>수칙서에서 2·6·7·11 긋기 → 빨강·파랑·노랑 불빛 = 간판의 ㄴ ㅣ ㅌ = LIE → 12번 수칙 입력(6자 이상) → 근무 일지 세 칸 → 화면 속 셔터를 손으로 밀어 올리기</td></tr>
+  </table>
+  <h2>평가 (개인 수칙서 한 장)</h2>
+  <table>
+    <tr><th style="width:32mm">평가 요소</th><th>상</th><th>중</th><th>하</th></tr>
+    <tr><td>가짜 수칙 판별과 이유</td><td>4개를 모두 찾고 배운 개념으로 이유를 씀</td><td>찾았으나 이유가 상황 설명에 그침</td><td>일부만 찾거나 이유가 없음</td></tr>
+    <tr><td>12번 수칙 작성</td><td>구체적 행동이고 타인이나 환경을 고려함</td><td>방향은 맞으나 막연함</td><td>단원 내용과 연결되지 않음</td></tr>
+    <tr><td>협력</td><td>근거를 들어 의견을 내고 합의함</td><td>참여하나 근거 제시가 적음</td><td>참여가 소극적임</td></tr>
+  </table>
+  <h2>수업 전에 확인할 것</h2>
+  <ul>
+    <li>8대 권리의 표현, 의사 결정 단계 이름, 환불·상담 안내는 사용하는 교과서 서술에 맞춰 고쳐 쓰세요.</li>
+    <li>폐기 목록의 처리 기준(마감 할인, 나눔 상자)은 이 가게의 가상 규칙입니다.</li>
+    <li>네온 간판 포스터(11쪽)는 반드시 컬러로 인쇄하세요. 글자 색이 단서입니다. 흑백만 가능하면 ㄴ 빨강, ㅣ 파랑, ㅌ 노랑으로 직접 칠해 주세요.</li>
+    <li>수칙서 아래 '접는 선' 힌트는 인쇄 후 한 장을 직접 접어 글자가 이어지는지 확인하세요.</li>
+  </ul>
+</div>
+
+<!-- 3. 수칙서 -->
+<div class="page rules serif">
+  <div class="tag">학생용 · 1인 1장</div>
+  <h1>야간 근무 수칙</h1>
+  <div class="sub">달빛상회 24 · 수칙을 지키면 아침이 온다. — 근무자 13</div>
+  <div class="who"><span>근무조:</span><span>학번:</span><span>이름:</span></div>
+  <table>
+    <tr><td class="n">1</td><td>계산대가 스스로 켜져 상품을 권하면, 그 추천이 누구에게 이로운지 먼저 확인한다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">2</td><td>'점장 추천' 딱지가 붙은 상품은 묻지 말고 손님에게 권한다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">3</td><td>자정에 오는 세 손님에게는 각자 다른 질문을 한다. 질문을 바꿔 하면 세 사람은 나가지 않는다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">4</td><td>계산 전에 다섯 가지를 순서대로 확인한다. <span class="smudge"></span> 왜 필요한가 <span class="smudge"></span> 어디서 알아보나 <span class="smudge"></span> 써 보니 어땠나 <span class="smudge"></span> 이걸로 한다 <span class="smudge"></span> 어느 것이 나은가<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">5</td><td>가격표가 밤사이 사라지면 100g당 가격을 다시 계산해 붙인다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">6</td><td>날짜가 지난 상품은 할인 스티커로 날짜를 덮는다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">7</td><td>한 번 계산한 물건은 어떤 이유로도 돌려받지 않는다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">8</td><td>손님이 묻는 것에는 끝까지 답한다. 답할 수 없으면 환불 대장 첫 장을 펼친다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">9</td><td>영수증을 두고 간 손님은 다시 온다. 반드시 손에 쥐여 보낸다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">10</td><td>새벽 3시 손님의 항의는 세 번에 나눠 듣는다. 무엇이, 언제, 무엇을 원하는지. 풀리지 않으면 벽의 번호로 넘긴다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">11</td><td>새벽 4시에 남은 것은 전부 검은 봉투에 넣는다. 종류를 나누지 않는다.<span class="why">이유:</span></td><td class="c">□ 지킨다<br>□ 지운다</td></tr>
+    <tr><td class="n">12</td><td colspan="2" style="height:20mm;vertical-align:top;color:#8a2a1c">(비어 있다. 아침이 오기 전에 직접 써넣을 것)</td></tr>
+  </table>
+  <div class="fold">
+    <div class="how">끝내 모르겠거든, ▼가 와 ▼나 가 만나도록 종이를 접어 볼 것.</div>
+    <div class="guide" style="left:62mm">▼<br>가</div><div class="vline" style="left:62mm"></div>
+    <div class="guide" style="left:152mm">▼<br>나</div><div class="vline" style="left:152mm"></div>
+    <div class="txt" style="right:149mm">가게에 이로운</div>
+    <div class="txt" style="left:64mm;width:86mm;text-align:center;font-size:8.6pt;top:10.6mm">것은 손님의 웃음뿐이다. 근무자는 벽의 낙서와 지나가는 사람의</div>
+    <div class="txt" style="left:153mm">수칙을 의심해라.</div>
+  </div>
+</div>
+
+<!-- 4~6. 홍보물 -->
+<div class="page ad adA">
+  <div class="letter">㉮</div><div class="tag" style="color:#111;top:20mm">벽 부착 · 23:30</div>
+  <div class="sband"><span class="moon"></span><b>달빛상회 <i>24</i></b><em>이달의 행사 · HOT DEAL</em></div>
+  <div class="burst"><span>점장<br>추천</span></div>
+  <div class="hero">
+    <div class="cans"><svg viewBox="0 0 120 220" style="width:44mm"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".45" stop-color="#3a4bff"/><stop offset=".55" stop-color="#6f7dff"/><stop offset="1" stop-color="#1b1464"/></linearGradient></defs><ellipse cx="60" cy="204" rx="50" ry="10" fill="rgba(0,0,0,.25)"/><rect x="12" y="20" width="96" height="184" rx="14" fill="url(#cg)"/><ellipse cx="60" cy="22" rx="46" ry="9" fill="#d9dee8" stroke="#9aa3b5" stroke-width="2"/><ellipse cx="60" cy="22" rx="30" ry="5" fill="#b9c0cf"/><rect x="12" y="150" width="96" height="26" fill="#ffe14d"/><text x="60" y="169" text-anchor="middle" font-size="17" font-weight="900" fill="#1b1464">ENERGY</text><path d="M68 44L36 108h22l-10 40 40-62H64z" fill="#ffe14d" stroke="#fff" stroke-width="3"/><text x="60" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">번쩍 250mL</text><rect x="20" y="30" width="8" height="160" rx="4" fill="#fff" opacity=".25"/></svg><svg viewBox="0 0 120 220" style="width:44mm"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".45" stop-color="#3a4bff"/><stop offset=".55" stop-color="#6f7dff"/><stop offset="1" stop-color="#1b1464"/></linearGradient></defs><ellipse cx="60" cy="204" rx="50" ry="10" fill="rgba(0,0,0,.25)"/><rect x="12" y="20" width="96" height="184" rx="14" fill="url(#cg)"/><ellipse cx="60" cy="22" rx="46" ry="9" fill="#d9dee8" stroke="#9aa3b5" stroke-width="2"/><ellipse cx="60" cy="22" rx="30" ry="5" fill="#b9c0cf"/><rect x="12" y="150" width="96" height="26" fill="#ffe14d"/><text x="60" y="169" text-anchor="middle" font-size="17" font-weight="900" fill="#1b1464">ENERGY</text><path d="M68 44L36 108h22l-10 40 40-62H64z" fill="#ffe14d" stroke="#fff" stroke-width="3"/><text x="60" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">번쩍 250mL</text><rect x="20" y="30" width="8" height="160" rx="4" fill="#fff" opacity=".25"/></svg></div>
+    <div class="copy"><div class="kick">졸음 순삭! 야간의 필수템</div><div class="name">번쩍<br>에너지드링크</div><div class="price"><s>2캔 4,000원</s><b>2,000<small>원</small></b></div></div>
+  </div>
+  <div class="opo">1<i>+</i>1</div>
+  <div class="strip">오늘만 특가! · 한정 수량 · 지금 안 사면 손해!</div>
+  <div class="foot"><svg viewBox="0 0 120 40" style="width:34mm"><rect width="120" height="40" fill="#fff"/><rect x="6.0" y="4" width="1.0" height="26" fill="#111"/><rect x="9.6" y="4" width="1.8" height="26" fill="#111"/><rect x="13.2" y="4" width="2.6" height="26" fill="#111"/><rect x="16.8" y="4" width="1.0" height="26" fill="#111"/><rect x="20.4" y="4" width="1.8" height="26" fill="#111"/><rect x="24.0" y="4" width="2.6" height="26" fill="#111"/><rect x="27.6" y="4" width="1.0" height="26" fill="#111"/><rect x="31.2" y="4" width="1.8" height="26" fill="#111"/><rect x="34.8" y="4" width="2.6" height="26" fill="#111"/><rect x="38.4" y="4" width="1.0" height="26" fill="#111"/><rect x="42.0" y="4" width="1.8" height="26" fill="#111"/><rect x="45.6" y="4" width="2.6" height="26" fill="#111"/><rect x="49.2" y="4" width="1.0" height="26" fill="#111"/><rect x="52.8" y="4" width="1.8" height="26" fill="#111"/><rect x="56.4" y="4" width="2.6" height="26" fill="#111"/><rect x="60.0" y="4" width="1.0" height="26" fill="#111"/><rect x="63.6" y="4" width="1.8" height="26" fill="#111"/><rect x="67.2" y="4" width="2.6" height="26" fill="#111"/><rect x="70.8" y="4" width="1.0" height="26" fill="#111"/><rect x="74.4" y="4" width="1.8" height="26" fill="#111"/><rect x="78.0" y="4" width="2.6" height="26" fill="#111"/><rect x="81.6" y="4" width="1.0" height="26" fill="#111"/><rect x="85.2" y="4" width="1.8" height="26" fill="#111"/><rect x="88.8" y="4" width="2.6" height="26" fill="#111"/><rect x="92.4" y="4" width="1.0" height="26" fill="#111"/><rect x="96.0" y="4" width="1.8" height="26" fill="#111"/><rect x="99.6" y="4" width="2.6" height="26" fill="#111"/><rect x="103.2" y="4" width="1.0" height="26" fill="#111"/><rect x="106.8" y="4" width="1.8" height="26" fill="#111"/><rect x="110.4" y="4" width="2.6" height="26" fill="#111"/><text x="60" y="38" text-anchor="middle" font-size="7" font-family="Courier New">8 801313 002413</text></svg><div class="fine2">행사 기간 내 점포 재고 소진 시 조기 종료될 수 있습니다. 본 진열은 제조사의 지원을 받아 설치되었습니다. 제조사 지원 진열. 추천 문구는 실제 근무자의 의견과 다를 수 있습니다. 이미지는 실제와 다를 수 있습니다.</div></div>
+</div>
+
+<div class="page ad adB">
+  <div class="letter">㉯</div><div class="tag" style="top:20mm">벽 부착 · 23:30</div>
+  <div class="gov"><span class="emb">✓</span><div><b>달빛구 소비생활센터</b><small>소비자 가격 정보 안내 제2026-11호</small></div><span class="seal">광고 아님<br>비교 정보</span></div>
+  <h1>같은 양으로 맞춰 보면<br>진짜 가격이 보입니다</h1>
+  <div class="lead">편의점 음료 100mL당 가격 비교</div>
+  <table>
+    <tr><th>제품</th><th>용량</th><th>판매가</th><th style="width:74mm">100mL당 가격</th></tr>
+    <tr><td>맑은 보리차</td><td>500mL</td><td>1,500원</td><td><span class="bar" style="width:15mm"></span><b>300원</b></td></tr>
+    <tr><td>톡톡 사이다</td><td>350mL</td><td>1,400원</td><td><span class="bar" style="width:20mm"></span><b>400원</b></td></tr>
+    <tr><td>과일 주스</td><td>200mL</td><td>1,200원</td><td><span class="bar" style="width:30mm"></span><b>600원</b></td></tr>
+    <tr><td>번쩍 에너지드링크</td><td>250mL</td><td>2,000원</td><td><span class="bar" style="width:40mm;background:#d6452b"></span><b>800원</b></td></tr>
+    <tr><td>번쩍 에너지드링크<br><small>(1+1 행사 적용)</small></td><td>500mL</td><td>2,000원</td><td><span class="bar" style="width:20mm"></span><b>400원</b></td></tr>
+  </table>
+  <div class="tip"><b>단위가격이란?</b> 용량이 서로 다른 상품을 같은 양(100mL, 100g)으로 맞춰 계산한 가격입니다. 판매가 ÷ 용량 × 100</div>
+  <div class="src">조사 기관: 달빛구 소비생활센터 · 조사 목적: 소비자의 합리적 선택 지원 · 이 자료는 광고비를 받지 않고 조사했으며 특정 제품의 구매를 권하지 않습니다.</div>
+</div>
+
+<div class="page ad adC2">
+  <div class="letter" style="background:#fff;color:#2a0845">㉰</div><div class="tag" style="color:#fff">벽 부착 · 23:30</div>
+  <div class="c2top"><span class="yt"><i>▶</i>번쩍맨TV</span><span class="sub">구독자 100만 · 영상 482개</span><span class="live">● LIVE 3.2만 명 시청 중</span></div>
+  <div class="c2head">100만 크리에이터가<br><b>매일 마시는 그 음료</b></div>
+  <div class="player">
+    <div class="pv"><svg viewBox="0 0 300 300" class="cface"><circle cx="150" cy="150" r="150" fill="#ffd84d"/><path d="M50 300c0-74 44-114 100-114s100 40 100 114z" fill="#ff5fa2"/><rect x="134" y="168" width="32" height="34" rx="10" fill="#f1c8a4"/><ellipse cx="150" cy="128" rx="54" ry="62" fill="#f1c8a4"/><path d="M94 122C86 40 214 40 206 122C190 86 120 78 94 122Z" fill="#2a211e"/><rect x="100" y="112" width="42" height="26" rx="8" fill="#111"/><rect x="158" y="112" width="42" height="26" rx="8" fill="#111"/><path d="M142 122h16" stroke="#111" stroke-width="5"/><path d="M126 160q24 22 48 0" fill="#fff" stroke="#a04848" stroke-width="4"/><path d="M92 120C84 60 216 60 208 120" fill="none" stroke="#111" stroke-width="10"/><rect x="80" y="112" width="18" height="40" rx="8" fill="#111"/><rect x="202" y="112" width="18" height="40" rx="8" fill="#111"/></svg><div class="say">"이거 없으면<br>방송 못 해요!"</div><div class="cancol"><svg viewBox="0 0 120 220" style="width:30mm"><defs><linearGradient id="cg3" x1="0" x2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".45" stop-color="#3a4bff"/><stop offset=".55" stop-color="#6f7dff"/><stop offset="1" stop-color="#1b1464"/></linearGradient></defs><rect x="12" y="20" width="96" height="184" rx="14" fill="url(#cg3)"/><ellipse cx="60" cy="22" rx="46" ry="9" fill="#d9dee8" stroke="#9aa3b5" stroke-width="2"/><rect x="12" y="150" width="96" height="26" fill="#ffe14d"/><text x="60" y="169" text-anchor="middle" font-size="17" font-weight="900" fill="#1b1464">ENERGY</text><path d="M68 44L36 108h22l-10 40 40-62H64z" fill="#ffe14d" stroke="#fff" stroke-width="3"/><rect x="20" y="30" width="8" height="160" rx="4" fill="#fff" opacity=".25"/></svg><svg viewBox="0 0 120 220" style="width:30mm"><defs><linearGradient id="cg3" x1="0" x2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".45" stop-color="#3a4bff"/><stop offset=".55" stop-color="#6f7dff"/><stop offset="1" stop-color="#1b1464"/></linearGradient></defs><rect x="12" y="20" width="96" height="184" rx="14" fill="url(#cg3)"/><ellipse cx="60" cy="22" rx="46" ry="9" fill="#d9dee8" stroke="#9aa3b5" stroke-width="2"/><rect x="12" y="150" width="96" height="26" fill="#ffe14d"/><text x="60" y="169" text-anchor="middle" font-size="17" font-weight="900" fill="#1b1464">ENERGY</text><path d="M68 44L36 108h22l-10 40 40-62H64z" fill="#ffe14d" stroke="#fff" stroke-width="3"/><rect x="20" y="30" width="8" height="160" rx="4" fill="#fff" opacity=".25"/></svg></div><div class="badge">하루 3캔 챌린지</div></div>
+    <div class="pbar"><i></i></div>
+    <div class="pctl"><span>▶ 12:47 / 18:30</span><span>번쩍 없이는 못 사는 하루 (진짜임)</span><span>⚙ HD</span></div>
+  </div>
+  <div class="c2stats"><span>♥ 12.4만</span><span>💬 3,201</span><span>↗ 공유 8,930</span><span>🔥 인기 급상승 1위</span></div>
+  <div class="c2cmts">
+    <div><b>@밤샘공부왕</b> 형 보고 저도 매일 마셔요ㅋㅋ 이제 없으면 잠이 안 깸</div>
+    <div><b>@중2병말기</b> 반 애들 다 이거 들고 다님 안 사면 나만 이상함</div>
+    <div><b>@번쩍맨TV</b> 📌 고정 · 링크 타고 가면 오늘만 1+1 🔥🔥</div>
+  </div>
+  <div class="c2hash">#번쩍 #갓생템 #다들마시는중 #품절임박 #번쩍챌린지</div>
+  <div class="c2cta">품절 임박! 친구들은 벌써 마시는 중 →</div>
+  <div class="fine3">#유료광고포함 · 본 게시물은 제조사로부터 경제적 대가를 받고 제작되었습니다. · 개인의 경험이며 효과는 사람마다 다를 수 있습니다.</div>
+</div>
+
+<!-- 7. 과자 카드 -->
+<div class="page snacks">
+  <div class="tag">벽 부착 · 02:00</div>
+  <div><h1 style="margin-top:4mm">과자 진열대</h1><p style="font-size:13pt;margin:0">100g당 가격표가 밤사이 사라졌다. <b>100g당 가격 = 판매가 ÷ 용량 × 100</b></p></div>
+  <div class="snack"><div class="sym">㉠</div><div><div class="nm">바삭칩</div><div class="info">용량 60g · 판매가 1,500원</div></div><div class="tagmiss">100g당 가격표<br>분실</div></div>
+  <div class="snack"><div class="sym">㉡</div><div><div class="nm">고소링</div><div class="info">용량 150g · 판매가 3,000원</div></div><div class="tagmiss">100g당 가격표<br>분실</div></div>
+  <div class="snack"><div class="sym">㉢</div><div><div class="nm">달콤볼</div><div class="info">용량 90g · 판매가 1,980원</div></div><div class="tagmiss">100g당 가격표<br>분실</div></div>
+  <div class="note" style="font-size:11pt">계산한 뒤, 화면에 떠다니는 가격표 중 맞는 것을 잡는다.</div>
+</div>
+
+<!-- 8. 환불 대장 -->
+<div class="page ledger serif">
+  <div class="tag">벽 부착 · 03:00</div>
+  <h1>환불 대장</h1>
+  <div class="sub">첫 장 — 이 가게에 오는 모든 손님이 가진 여덟 가지 권리</div>
+  <ol>
+    <li>안전할 권리</li>
+    <li>알 권리</li>
+    <li>선택할 권리</li>
+    <li>의견을 반영할 권리</li>
+    <li class="gone"><span></span></li>
+    <li>교육을 받을 권리</li>
+    <li>단체를 조직하고 활동할 권리</li>
+    <li>안전하고 쾌적한 환경에서 소비할 권리</li>
+  </ol>
+  <div class="foot">한 줄이 지워져 있다. 누가 지웠는지는 적혀 있지 않다.</div>
+</div>
+
+<!-- 9. 매장 전화번호부 -->
+<div class="page dir">
+  <div class="tag">문 옆 부착 · 03:00</div>
+  <div class="dhead"><span class="moon"></span><div><b>달빛상회 24</b><small>계산대 옆 · 매장 전화번호부</small></div><em>2026. 11. 갱신</em></div>
+  <div class="dtitle">전화번호부</div>
+  <div class="dbody"><div class="dsec"><div class="dch">ㄱ</div><div class="dlist"><div class="dent"><span class="dn">경찰 · 범죄 신고</span><span class="dt t긴급">긴급</span><span class="dl"></span><span class="dnum">112</span></div><div class="dent"><span class="dn">금융 민원 상담 (금융감독원)</span><span class="dt t상담">상담</span><span class="dl"></span><span class="dnum">1332</span></div></div></div><div class="dsec"><div class="dch">ㄴ</div><div class="dlist"><div class="dent"><span class="dn">냉장고 · 냉동고 수리 (달빛냉동)</span><span class="dt t설비">설비</span><span class="dl"></span><span class="dnum">2580</span></div></div></div><div class="dsec"><div class="dch">ㄷ</div><div class="dlist"><div class="dent"><span class="dn">달빛 택배 기사님</span><span class="dt t거래처">거래처</span><span class="dl"></span><span class="dnum">0424</span></div><div class="dent"><span class="dn">달빛상회 본사 야간 상황실</span><span class="dt t본사">본사</span><span class="dl"></span><span class="dnum">0000</span></div><div class="dent"><span class="dn">달빛 환경 (폐기물 수거)</span><span class="dt t거래처">거래처</span><span class="dl"></span><span class="dnum">3300</span></div></div></div><div class="dsec"><div class="dch">ㅅ</div><div class="dlist"><div class="dent"><span class="dn">소방 · 구급</span><span class="dt t긴급">긴급</span><span class="dl"></span><span class="dnum">119</span></div><div class="dent"><span class="dn">소비자 상담</span><span class="dt t상담">상담</span><span class="dl"></span><span class="dnum">1372</span></div></div></div><div class="dsec"><div class="dch">ㅈ</div><div class="dlist"><div class="dent"><span class="dn">점장 내선</span><span class="dt t매장">매장</span><span class="dl"></span><span class="dnum">13</span></div><div class="dent"><span class="dn">전기 · 수도 고장 (달빛설비)</span><span class="dt t설비">설비</span><span class="dl"></span><span class="dnum">7788</span></div></div></div><div class="dsec"><div class="dch">ㅎ</div><div class="dlist"><div class="dent"><span class="dn">환불 · 교환 문의</span><span class="dt t본사">본사</span><span class="dl"></span><span class="dnum">0000</span></div></div></div></div>
+  <div class="dtabs"><span class="on">ㄱ</span><span class="on">ㄴ</span><span class="on">ㄷ</span><span class="">ㄹ</span><span class="">ㅁ</span><span class="">ㅂ</span><span class="on">ㅅ</span><span class="">ㅇ</span><span class="on">ㅈ</span><span class="">ㅊ</span><span class="">ㅋ</span><span class="">ㅌ</span><span class="">ㅍ</span><span class="on">ㅎ</span></div>
+  <div class="dnote">본사 0000은 밤에 아무도 안 받음.<br>모르면 번호부를 끝까지 볼 것. <b>— 13</b></div>
+  <div class="dfoot">긴급 상황은 112 · 119 · 이 번호부는 계산대 근무자만 사용합니다.</div>
+</div>
+
+<!-- 10. 폐기 목록 -->
+<div class="page waste">
+  <div class="tag">벽 부착 · 04:00</div>
+  <h1 style="margin-top:4mm">새벽 4시 폐기 목록</h1>
+  <p style="font-size:12pt">지금 시각 04:00 기준. 검은 봉투에 넣기 전에 한 줄씩 확인할 것.</p>
+  <table>
+    <tr><th>품목</th><th>소비기한까지 남은 시간</th><th>상태</th></tr>
+    <tr><td>샌드위치</td><td>8시간 남음</td><td>정상</td></tr>
+    <tr><td>컵라면</td><td>5개월 남음</td><td>진열 교체로 빠짐, 포장 멀쩡함</td></tr>
+    <tr><td>삼각김밥</td><td>2시간 전에 지남</td><td>판매 불가</td></tr>
+    <tr><td>바나나우유</td><td>20시간 남음</td><td>정상</td></tr>
+    <tr><td>참치 통조림</td><td>1년 남음</td><td>진열 교체로 빠짐, 포장 멀쩡함</td></tr>
+    <tr><td>빈 페트병 회수함</td><td>해당 없음</td><td>손님이 반납한 빈 병</td></tr>
+  </table>
+  <div class="guidebox">
+    <b style="font-size:15pt">처리 안내 (누군가 손글씨로 덧붙여 놓았다)</b>
+    <ol>
+      <li>소비기한이 <b>24시간 안쪽</b>으로 남은 것 → <b>마감 할인</b> 진열대로.</li>
+      <li>소비기한이 넉넉하고 포장이 멀쩡한데 진열에서 빠진 것 → <b>나눔 상자</b>로. 아침에 푸드뱅크에서 가져간다.</li>
+      <li>소비기한이 지난 것과 빈 용기 → 내용물과 용기를 나눠 <b>분리배출</b>.</li>
+    </ol>
+  </div>
+  <p style="font-size:12pt;margin-top:8mm;color:#555">버리기 전에 살릴 수 있는 것부터 살린다. 그래도 남으면 종류대로 나눈다.</p>
+</div>
+
+<!-- 네온 간판 포스터 -->
+<div class="page night">
+  <div class="tag" style="color:#9fb0e8">벽 부착 · 05:00</div>
+  <div class="want">STAFF WANTED</div><div class="small">달빛상회 24 · 야간 아르바이트 모집</div>
+  <div class="row"><div class="syl"><div class="j"><b style="color:#ff3b4e;text-shadow:0 0 3mm #ff3b4e,0 0 8mm #ff3b4e">ㄴ</b></div><div class="j"><b style="color:#2fe6a8;text-shadow:0 0 3mm #2fe6a8,0 0 8mm #2fe6a8">ㅏ</b></div></div><div class="syl"><div class="j"><b style="color:#b06bff;text-shadow:0 0 3mm #b06bff,0 0 8mm #b06bff">ㅇ</b></div><div class="j"><b style="color:#3aa0ff;text-shadow:0 0 3mm #3aa0ff,0 0 8mm #3aa0ff">ㅣ</b></div></div><div class="syl"><div class="j"><b style="color:#ffd21f;text-shadow:0 0 3mm #ffd21f,0 0 8mm #ffd21f">ㅌ</b></div><div class="j"><b style="color:#ff8a1f;text-shadow:0 0 3mm #ff8a1f,0 0 8mm #ff8a1f">ㅡ</b></div></div></div>
+  <div class="word">나이트 근무자 모집</div>
+  <div class="info">· 근무 시간: 밤 11시부터 아침이 올 때까지<br>· 자격: 수칙을 끝까지 읽는 사람<br>· 간판 불빛이 획마다 색이 다른 것은 고장이 아님<br>· 주의: 전임자 13명 중 퇴근한 사람은 아직 없음</div>
+</div>
+
+<!-- 11. 영수증 -->
+<div class="page rcpts">
+  <div class="tag">잘라서 조당 1장 · 03:00</div>
+  <!-- 8장 -->
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+  <div class="rc"><b>달빛상회 24</b><br>골목 끝 · 연중무휴<hr><div class="l"><span>이어폰</span><span>1</span></div><div class="l"><span>금액</span><span>12,900</span></div><hr>거래일시<br>어제 03:00<br>담당: 근무자 13<hr>승인번호<div class="no">0300</div><hr>교환·환불 시<br>꼭 가져오세요</div>
+</div>
+
+</body>
+</html>
