@@ -921,11 +921,29 @@ function tone(f,d,type="sine",vol=.12,when=0,to=null){ const a=ac(); if(!a) retu
 function noise(d,vol=.2,freq=800,when=0,kind="lowpass"){ const a=ac(); if(!a) return; const n=Math.floor(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), ch=b.getChannelData(0); for(let i=0;i<n;i++) ch[i]=Math.random()*2-1; const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(), t=a.currentTime+when; s.buffer=b; f.type=kind; f.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); s.connect(f).connect(g).connect(MB); s.start(t); }
 function sweep(d,vol,f1,f2,when=0,q=4){ const a=ac(); if(!a) return; const n=Math.floor(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), ch=b.getChannelData(0); for(let i=0;i<n;i++) ch[i]=Math.random()*2-1; const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(), t=a.currentTime+when; s.buffer=b; f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(f1,t); f.frequency.exponentialRampToValueAtTime(f2,t+d); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+d*.25); g.gain.exponentialRampToValueAtTime(.0001,t+d); s.connect(f).connect(g).connect(MB); s.start(t); }
 function bell(f,vol=.08,when=0,d=1.2){ tone(f,d,"sine",vol,when); tone(f*2.01,d*.6,"sine",vol*.35,when); tone(f*3.02,d*.35,"sine",vol*.15,when); }
-function hum(on){ const a=ac(); if(!a) return; if(on&&!humG){ humG=a.createGain(); humG.gain.value=0; const lp=a.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=900; lp.Q.value=.3; lp.connect(humG); humG.connect(MB);
-  const chords=[[110,164.81,261.63],[98,146.83,233.08],[87.31,130.81,220],[98,146.83,246.94]]; const vs=[0,1,2].map(()=>{ const o=a.createOscillator(), o2=a.createOscillator(), g=a.createGain(); o.type="sine"; o2.type="triangle"; o2.detune.value=7; g.gain.value=.33; o.connect(g); o2.connect(g); g.connect(lp); o.start(); o2.start(); return [o,o2]; });
-  const lfo=a.createOscillator(), lg=a.createGain(); lfo.frequency.value=.07; lg.gain.value=220; lfo.connect(lg).connect(lp.frequency); lfo.start();
-  let ci=0; const step=()=>{ const t=a.currentTime; chords[ci%chords.length].forEach((f,k)=>{ vs[k][0].frequency.setTargetAtTime(f,t,1.6); vs[k][1].frequency.setTargetAtTime(f*2,t,1.6); }); ci++; }; step(); setInterval(()=>{ if(humG&&humG.gain.value>0.001) step(); },9000); }
- if(humG) humG.gain.setTargetAtTime(on?.03:0,a.currentTime,1.2); }
+let BGM_BUF=null, BGM_MAKING=null;
+setTimeout(()=>{ try{ if(!BGM_MAKING&&window.OfflineAudioContext) BGM_MAKING=makeBGM(24000); }catch(e){} },6000);
+function makeBGM(sr){ const BPM=76, beat=60/BPM, bar=beat*4, bars=16, len=bar*bars; const O=new OfflineAudioContext(2,Math.ceil(sr*(len+2)),sr); const M=O.createGain(); M.gain.value=.9; const lp=O.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=5200; M.connect(lp).connect(O.destination);
+ const hz=n=>440*Math.pow(2,(n-69)/12);
+ const note=(m,t,d,vol,type="sine",pan=0)=>{ const o=O.createOscillator(), g=O.createGain(), p2=O.createStereoPanner?O.createStereoPanner():null; o.type=type; o.frequency.value=hz(m); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); if(p2){ p2.pan.value=pan; g.connect(p2).connect(M); } else g.connect(M); o.start(t); o.stop(t+d+.05); };
+ const ep=(m,t,d,vol)=>{ note(m,t,d,vol,"sine",-.15); note(m+12,t,d*.45,vol*.22,"sine",.15); note(m,t,d*.3,vol*.12,"triangle",0); };
+ const box=(m,t,vol)=>{ note(m,t,1.4,vol,"sine",.3); note(m+24,t,.35,vol*.18,"sine",.3); };
+ const nz=(t,d,vol,f,hp)=>{ const n=Math.floor(sr*d), b=O.createBuffer(1,n,sr), c=b.getChannelData(0); for(let k=0;k<n;k++) c[k]=Math.random()*2-1; const src=O.createBufferSource(), fl=O.createBiquadFilter(), g=O.createGain(); src.buffer=b; fl.type=hp?"highpass":"lowpass"; fl.frequency.value=f; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0005,t+d); src.connect(fl).connect(g).connect(M); src.start(t); };
+ const kick=(t,vol)=>{ const o=O.createOscillator(), g=O.createGain(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(42,t+.18); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0005,t+.35); o.connect(g).connect(M); o.start(t); o.stop(t+.4); };
+ // Am7 - Fmaj7 - Dm9 - E7sus (2마디씩) × 2
+ const P=[{b:45,ch:[57,60,64,67],ar:[72,76,79,76,74,72,69,72]},{b:41,ch:[53,57,60,64],ar:[69,72,76,72,77,76,72,69]},{b:38,ch:[50,53,57,60,64],ar:[69,74,77,74,72,69,65,69]},{b:40,ch:[52,57,59,62],ar:[68,71,74,71,76,74,71,68]}];
+ const MEL=[[0,76,2],[2,74,1],[3,72,1],[4,74,2],[6,69,2],[8,72,2],[10,69,1],[11,67,1],[12,69,4]];
+ for(let k=0;k<bars;k++){ const c=P[Math.floor(k/2)%4], t0=k*bar, sec=Math.floor(k/8);
+  ep(c.b,t0,bar*.95,.16); ep(c.b+12,t0+beat*2.5,beat*1.2,.05);
+  c.ch.forEach((m,q)=>ep(m,t0+q*.012,bar*.9,.045)); if(k%2) c.ch.forEach(m=>ep(m,t0+beat*2,beat*1.6,.028));
+  c.ar.forEach((m,q)=>box(m,t0+q*beat/2,q%2?.018:.026));
+  if(sec===1&&k%2===0){ MEL.forEach(([st,m,du])=>{ const t=t0+st*beat/2; if(t<t0+bar*2) { note(m+12,t,du*beat*.9+.4,.035,"triangle",0); note(m+12,t,du*beat*.5,.012,"sine",0); } }); }
+  for(let q=0;q<4;q++){ if(q===0||q===2) kick(t0+q*beat,.22); if(q===1||q===3) nz(t0+q*beat,.18,.045,1800,false); }
+  for(let q=0;q<8;q++) nz(t0+q*beat/2+(q%2?beat*.09:0),.05,q%2?.012:.02,7000,true);
+ }
+ return O.startRendering().then(b=>{ BGM_BUF={buf:b,len}; return BGM_BUF; }); }
+function hum(on){ const a=ac(); if(!a) return; if(on&&!humG){ humG=a.createGain(); humG.gain.value=0; humG.connect(MB); const start=bb=>{ if(!humG) return; const src=a.createBufferSource(); src.buffer=bb.buf; src.loop=true; src.loopStart=0; src.loopEnd=bb.len; src.connect(humG); src.start(); }; if(BGM_BUF) start(BGM_BUF); else { BGM_MAKING=BGM_MAKING||makeBGM(24000); BGM_MAKING.then(start).catch(()=>{}); } }
+ if(humG) humG.gain.setTargetAtTime(on?.32:0,a.currentTime,1.2); }
 const DTMF={1:[697,1209],2:[697,1336],3:[697,1477],4:[770,1209],5:[770,1336],6:[770,1477],7:[852,1209],8:[852,1336],9:[852,1477],0:[941,1336]};
 const sfx={
  tick(){ tone(1900,.018,"sine",.035); }, beep(){ tone(988,.12,"sine",.08); tone(1976,.08,"sine",.025); }, key(){ tone(740,.045,"triangle",.05); noise(.02,.05,3000,0,"highpass"); },
